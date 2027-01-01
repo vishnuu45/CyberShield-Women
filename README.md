@@ -104,6 +104,8 @@ CyberShield Women integrates physical safety workflows and rule-based cybersecur
 
 ## System Architecture
 
+See [`docs/architecture/README.md`](docs/architecture/README.md) for architecture details and [`SECURITY.md`](SECURITY.md) / [`CONTRIBUTING.md`](CONTRIBUTING.md) for security and contribution guidelines.
+
 ```mermaid
 flowchart LR
     User(["User"]) --> App["Flutter Mobile App"]
@@ -144,6 +146,8 @@ flowchart LR
 
 ### 1. Emergency SOS Workflow
 
+See [`docs/architecture/README.md`](docs/architecture/README.md) for architecture details and [`SECURITY.md`](SECURITY.md) / [`CONTRIBUTING.md`](CONTRIBUTING.md) for security and contribution guidelines.
+
 ```mermaid
 sequenceDiagram
     actor User
@@ -167,6 +171,8 @@ sequenceDiagram
 
 ### 2. Phishing URL Analysis Workflow
 
+See [`docs/architecture/README.md`](docs/architecture/README.md) for architecture details and [`SECURITY.md`](SECURITY.md) / [`CONTRIBUTING.md`](CONTRIBUTING.md) for security and contribution guidelines.
+
 ```mermaid
 flowchart TD
     A["User enters suspicious URL"] --> B["Flutter fetches Firebase ID Token"]
@@ -180,6 +186,8 @@ flowchart TD
 ```
 
 ### 3. Screenshot Scam Analysis Workflow
+
+See [`docs/architecture/README.md`](docs/architecture/README.md) for architecture details and [`SECURITY.md`](SECURITY.md) / [`CONTRIBUTING.md`](CONTRIBUTING.md) for security and contribution guidelines.
 
 ```mermaid
 sequenceDiagram
@@ -203,6 +211,8 @@ sequenceDiagram
 
 ### 4. Encrypted Evidence Upload Workflow
 
+See [`docs/architecture/README.md`](docs/architecture/README.md) for architecture details and [`SECURITY.md`](SECURITY.md) / [`CONTRIBUTING.md`](CONTRIBUTING.md) for security and contribution guidelines.
+
 ```mermaid
 sequenceDiagram
     actor User
@@ -224,6 +234,8 @@ sequenceDiagram
 ```
 
 ### 5. Incident Reporting Workflow
+
+See [`docs/architecture/README.md`](docs/architecture/README.md) for architecture details and [`SECURITY.md`](SECURITY.md) / [`CONTRIBUTING.md`](CONTRIBUTING.md) for security and contribution guidelines.
 
 ```mermaid
 flowchart LR
@@ -278,6 +290,7 @@ CyberShield-Women/
 │   └── schema.sql                      # MySQL database and table definitions
 ├── docs/
 │   ├── architecture/README.md
+│   ├── screenshots/                    # Genuine Android emulator E2E screenshots
 │   └── API_DOCUMENTATION.md
 ├── assets/
 │   ├── banner.png
@@ -390,20 +403,56 @@ See [`SECURITY.md`](SECURITY.md) for the complete security architecture and vuln
 
 ## Application Screenshots
 
-> Live mobile emulator/device screenshots were not captured during headless verification. The visual branding banner (`assets/banner.png`) and GitHub social preview (`assets/social-preview.png`) are stored under `assets/`. No artificial UI mockups are presented as live application screenshots.
+Genuine screenshots captured on a `Pixel_7` Android 14 emulator connected to live Firebase Auth, Cloud Firestore, Spring Boot, MySQL, and Python Flask + Tesseract OCR services using synthetic demonstration data.
+
+### Authentication, Dashboard & Personal Safety
+
+| Login / Registration | Safety Dashboard | Emergency SOS (Ready) | Emergency SOS (Active) |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/01_login_screen.png" alt="Login Screen" width="210"/> | <img src="docs/screenshots/02_dashboard.png" alt="Safety Dashboard" width="210"/> | <img src="docs/screenshots/11_sos_emergency.png" alt="SOS Ready" width="210"/> | <img src="docs/screenshots/11_sos_active.png" alt="SOS Active" width="210"/> |
+| Firebase Auth sign-in & registration | Categorized safety & cyber tools | Press-and-hold (1.8s) SOS activation | Live Firestore tracking active |
+
+| SOS History | Emergency Contacts | Nearby Police Stations | Safe Routes |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/12_sos_history.png" alt="SOS History" width="210"/> | <img src="docs/screenshots/06_emergency_contacts.png" alt="Emergency Contacts" width="210"/> | <img src="docs/screenshots/13_nearby_police_stations.png" alt="Nearby Police Stations" width="210"/> | <img src="docs/screenshots/14_safe_routes.png" alt="Safe Routes" width="210"/> |
+| Resolved SOS alert from Firestore | Primary contact mirrored for SMS | Haversine distance ranking & quick dial | GPS location sharing & Maps routes |
+
+### Cybersecurity Tools, Evidence Vault & Reporting
+
+| Phishing URL Checker | Screenshot Scam Analyzer | Scam Call Analyzer | Encrypted Evidence Vault |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/03_phishing_checker.png" alt="Phishing URL Checker" width="210"/> | <img src="docs/screenshots/07_screenshot_scam_analyzer.png" alt="Screenshot Scam Analyzer" width="210"/> | <img src="docs/screenshots/04_scam_call_analyzer.png" alt="Scam Call Analyzer" width="210"/> | <img src="docs/screenshots/08_evidence_vault.png" alt="Evidence Vault" width="210"/> |
+| Advisory score (`80% HIGH`) & reasons | Tesseract OCR + scam & URL analysis | Rule-based call pattern scoring | Client-side AES-256-CBC upload (`#8`) |
+
+| Report Incident | My Incidents | Cyber Awareness Hub | Settings & About |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/09_report_incident.png" alt="Report Incident" width="210"/> | <img src="docs/screenshots/10_my_incidents.png" alt="My Incidents" width="210"/> | <img src="docs/screenshots/05_awareness_hub.png" alt="Awareness Hub" width="210"/> | <img src="docs/screenshots/15_settings.png" alt="Settings" width="210"/> |
+| GPS coordinates attached (`12.9716, 79.1594`) | MySQL-persisted incident reports | Expandable cyber safety guides | Profile, language & theme settings |
+
+<details>
+<summary>View About Screen Screenshot</summary>
+
+<p align="center">
+  <img src="docs/screenshots/16_about.png" alt="About CyberShield Women" width="240"/>
+</p>
+
+</details>
 
 ---
 
 ## Testing and Validation
 
-Verification performed across all three tiers:
+Verification performed across automated unit/MockMvc suites, static analysis, Android APK compilation, and live end-to-end tests:
 
-| Component | Command | Result |
+| Check / Layer | Scope & Command | Observed Result |
 | :--- | :--- | :--- |
-| **Spring Boot Backend** | `mvn test` | **12 tests passed, 0 failures** (`PhishingCheckServiceTest` + `SecurityAndOwnershipWebMvcTest` verifying 401 unauthenticated/invalid token rejection, 403 cross-user isolation, 404 missing IDs, and 200 owner-scoped operations with mocked repositories/token verifier) |
-| **Python OCR Service** | `python -m unittest test_app.py -v` | **3 tests passed, 0 failures** (`/health`, `/ocr` 400 validation, `/ocr` extraction with mocked `pytesseract`) |
-| **Flutter Static Analysis** | `flutter analyze` | **0 errors, 0 warnings** (54 pre-existing `info` deprecation/style lints) |
-| **Flutter Unit Tests** | `flutter test` | Verified AES-256-CBC encrypt/decrypt roundtrip |
+| **Spring Boot Unit & Security Tests** | `mvn test` (`PhishingCheckServiceTest`, `SecurityAndOwnershipWebMvcTest`) | **12 passed, 0 failed** (`401` unauthenticated/invalid token, `403` cross-user isolation, `404` missing records, `200` owner-scoped CRUD with mocked repos/`TokenVerifier`) |
+| **Python OCR Unit Tests** | `python -m unittest test_app.py -v` | **3 passed, 0 failed** (`/health`, `/ocr` 400 validation, `/ocr` extraction with mocked `pytesseract`) |
+| **Flutter Static Analysis** | `flutter analyze` | **0 issues found** (all 54 informational lints resolved) |
+| **Flutter Unit Tests** | `flutter test` | **1 passed** (AES-256-CBC encrypt/decrypt byte roundtrip) |
+| **Android APK Build** | `flutter build apk --debug` | **Succeeded** (`app-debug.apk` built locally; excluded from GitHub Releases so Firebase client config is not redistributed in binaries) |
+| **Live Full-Stack E2E API Suite** | Live Firebase Auth + Spring Boot + MySQL + Flask + Tesseract `v5.5.3` | **8/8 checks passed** (`401` unauthenticated, Firebase token verification, profile persistence, phishing `LOW`/`HIGH`, live OCR extraction, incident CRUD + `403` cross-user block, evidence upload/download + `403` cross-user block, SOS trigger) |
+| **Live Android Emulator E2E UI** | `Pixel_7` (Android 14) via `adb` + `adb reverse tcp:8080` | Verified registration, profile setup, login, SOS hold & Firestore history, contacts, Haversine police stations, safe routes, phishing check, OCR screenshot analyzer, scam call analyzer, incident reporting, AES-256-CBC evidence upload, awareness hub, and settings using synthetic data |
 
 ---
 
