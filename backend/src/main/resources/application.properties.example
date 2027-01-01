@@ -1,0 +1,19 @@
+# Copy to application-local.properties or set environment variables from .env.example
+spring.application.name=cybershield-backend
+server.port=8080
+
+spring.datasource.url=jdbc:mysql://localhost:3306/cybershield_women?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+spring.datasource.username=cybershield_user
+spring.datasource.password=REPLACE_WITH_STRONG_MYSQL_PASSWORD
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQLDialect
+
+ocr.service.url=http://127.0.0.1:5000
+firebase.service-account.path=classpath:firebase/serviceAccountKey.json
+firebase.enabled=true
+
+spring.servlet.multipart.max-file-size=20MB
+spring.servlet.multipart.max-request-size=20MB

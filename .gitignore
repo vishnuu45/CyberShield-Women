@@ -1,0 +1,94 @@
+# ==============================================================================
+# CyberShield Women - .gitignore
+# ==============================================================================
+
+# --- Environment & Secrets (NEVER COMMIT) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+key.properties
+**/serviceAccountKey.json
+**/firebase/*.json
+!**/firebase/*.example.json
+**/google-services.json
+!**/*.example.json
+**/GoogleService-Info.plist
+**/firebase_options.dart
+!**/*.dart.example
+**/application-local.properties
+**/application-prod.properties
+**/application-secret.properties
+
+# --- Logs, Crash Dumps & Backups ---
+*.log
+hs_err_pid*.log
+replay_pid*.log
+*backup*
+lib_backup_final/
+*.bak
+*.tmp
+*.swp
+
+# --- Evidence / User Data / Database Dumps ---
+*.enc
+*.sql.gz
+*.dump
+*.db
+*.sqlite
+uploads/
+evidence_files/
+
+# --- Flutter / Dart / Mobile ---
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+**/build/
+**/coverage/
+**/doc/api/
+**/ios/Flutter/.last_build_id
+**/ios/Flutter/ephemeral/
+**/ios/Pods/
+**/macos/Flutter/ephemeral/
+**/linux/flutter/ephemeral/
+**/windows/flutter/ephemeral/
+**/android/.gradle/
+**/android/.kotlin/
+**/android/local.properties
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+app.*.symbols
+app.*.map.json
+
+# --- Java / Maven / Spring Boot ---
+**/target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.ear
+
+# --- Python / Flask OCR ---
+**/__pycache__/
+*.py[cod]
+*$py.class
+**/venv/
+**/.venv/
+*.egg-info/
+
+# --- IDEs & OS ---
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.DS_Store
+Thumbs.db
