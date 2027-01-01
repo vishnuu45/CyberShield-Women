@@ -215,8 +215,9 @@ class _AuthPageState extends State<AuthPage> {
       }
       if (mounted) _showMessage(message, isError: true);
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         _showMessage('Something went wrong. Please try again.', isError: true);
+      }
       debugPrint('Authentication error: $e');
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -361,7 +362,7 @@ class _AuthPageState extends State<AuthPage> {
         borderRadius: BorderRadius.circular(32),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF673AB7).withOpacity(0.28),
+            color: const Color(0xFF673AB7).withValues(alpha: 0.28),
             blurRadius: 24,
             offset: const Offset(0, 10),
           ),
@@ -394,7 +395,7 @@ class _AuthPageState extends State<AuthPage> {
   Widget _buildAuthCard() {
     return Card(
       elevation: 4,
-      shadowColor: Colors.deepPurple.withOpacity(0.12),
+      shadowColor: Colors.deepPurple.withValues(alpha: 0.12),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -516,7 +517,9 @@ class _AuthPageState extends State<AuthPage> {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
                 ),
-                side: BorderSide(color: Colors.deepPurple.withOpacity(0.35)),
+                side: BorderSide(
+                  color: Colors.deepPurple.withValues(alpha: 0.35),
+                ),
               ),
             ),
             const SizedBox(height: 18),
@@ -543,7 +546,7 @@ class _AuthPageState extends State<AuthPage> {
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
           color: selected
-              ? Colors.deepPurple.withOpacity(0.10)
+              ? Colors.deepPurple.withValues(alpha: 0.10)
               : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
         ),
@@ -639,7 +642,7 @@ class _SafetyStatsStripState extends State<SafetyStatsStrip> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.10),
+        color: color.withValues(alpha: 0.10),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -1006,7 +1009,7 @@ class DashboardPage extends StatelessWidget {
                 width: 54,
                 height: 54,
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.12),
+                  color: color.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Icon(icon, color: color, size: 30),

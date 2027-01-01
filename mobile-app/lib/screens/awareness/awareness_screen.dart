@@ -228,7 +228,7 @@ class AwarenessScreen extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: Colors.blue.withOpacity(0.10),
+              color: Colors.blue.withValues(alpha: 0.10),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(icon, color: Colors.blue, size: 24),
@@ -274,7 +274,7 @@ class AwarenessScreen extends StatelessWidget {
                         ],
                       ),
                     );
-                  }).toList(),
+                  }),
                   if (actionButton && actionTitle.isNotEmpty) ...[
                     const SizedBox(height: 12),
                     SizedBox(

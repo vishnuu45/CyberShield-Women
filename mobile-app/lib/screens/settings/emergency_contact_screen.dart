@@ -132,7 +132,7 @@ class _EmergencyContactScreenState extends State<EmergencyContactScreen> {
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: Colors.red.withOpacity(0.08),
+                      color: Colors.red.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Text(
@@ -198,8 +198,8 @@ class _EmergencyContactScreenState extends State<EmergencyContactScreen> {
                                 child: ListTile(
                                   leading: CircleAvatar(
                                     backgroundColor: index == 0
-                                        ? Colors.red.withOpacity(0.15)
-                                        : Colors.grey.withOpacity(0.15),
+                                        ? Colors.red.withValues(alpha: 0.15)
+                                        : Colors.grey.withValues(alpha: 0.15),
                                     child: Icon(
                                       Icons.person,
                                       color: index == 0

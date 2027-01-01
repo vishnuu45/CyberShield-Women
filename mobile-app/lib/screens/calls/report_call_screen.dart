@@ -128,7 +128,7 @@ class _ReportCallScreenState extends State<ReportCallScreen> {
     try {
       final token = await _authService.getIdToken();
       final description =
-          'Scam Call Analysis — Risk: ${_riskLabel(_riskScore)} (${_riskScore}/100). '
+          'Scam Call Analysis — Risk: ${_riskLabel(_riskScore)} ($_riskScore/100). '
           'Caller: ${_phoneController.text.trim()}. '
           'Indicators: ${_matchedIndicators.isEmpty ? "none" : _matchedIndicators.join(", ")}. '
           'Notes: ${_descriptionController.text.trim()}';
@@ -173,7 +173,7 @@ class _ReportCallScreenState extends State<ReportCallScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.deepOrange.withOpacity(0.08),
+                color: Colors.deepOrange.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: const Column(
@@ -241,10 +241,10 @@ class _ReportCallScreenState extends State<ReportCallScreen> {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: _riskColor(_riskScore).withOpacity(0.08),
+                  color: _riskColor(_riskScore).withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: _riskColor(_riskScore).withOpacity(0.3),
+                    color: _riskColor(_riskScore).withValues(alpha: 0.3),
                   ),
                 ),
                 child: Column(
@@ -298,7 +298,7 @@ class _ReportCallScreenState extends State<ReportCallScreen> {
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: Colors.green.withOpacity(0.1),
+                  color: Colors.green.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Row(
@@ -313,7 +313,7 @@ class _ReportCallScreenState extends State<ReportCallScreen> {
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: Colors.red.withOpacity(0.1),
+                  color: Colors.red.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(

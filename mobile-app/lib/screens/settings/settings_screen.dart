@@ -108,13 +108,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ? ThemeMode.dark
             : ThemeMode.light,
       );
-      await setAppTheme(
-        _theme.toLowerCase() == 'system'
-            ? ThemeMode.system
-            : _theme.toLowerCase() == 'dark'
-            ? ThemeMode.dark
-            : ThemeMode.light,
-      );
 
       if (!mounted) return;
       setState(() => _message = tr('Settings saved successfully.'));
@@ -205,7 +198,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         ),
                         const SizedBox(height: 12),
                         DropdownButtonFormField<String>(
-                          value: _language,
+                          initialValue: _language,
                           decoration: _decoration('Language', Icons.language),
                           items: const [
                             DropdownMenuItem(
@@ -222,13 +215,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             ),
                           ],
                           onChanged: (value) {
-                            if (value != null)
+                            if (value != null) {
                               setState(() => _language = value);
+                            }
                           },
                         ),
                         const SizedBox(height: 14),
                         DropdownButtonFormField<String>(
-                          value: _theme,
+                          initialValue: _theme,
                           decoration: _decoration(
                             'Appearance',
                             Icons.palette_outlined,

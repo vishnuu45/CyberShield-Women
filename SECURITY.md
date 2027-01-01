@@ -29,7 +29,8 @@ CyberShield Women handles sensitive safety workflows including emergency SOS coo
 - **Single-Device Key Storage**: Because the AES-256 key resides in device-local `FlutterSecureStorage` without key backup/escrow, encrypted evidence cannot be decrypted if the app is uninstalled or moved to another device without backing up or exporting the key.
 - **Transport Encryption in Local Dev**: Local development defaults to `http://127.0.0.1:8080/api` (intended for USB `adb reverse` testing). Production deployments must enforce HTTPS/TLS in front of both Spring Boot and the Flask OCR service.
 - **No Ciphertext Integrity Tag (AES-CBC)**: Current implementation uses AES-256-CBC rather than AES-GCM; authenticating ciphertext integrity (HMAC or AEAD) is recommended as a future hardening step.
-- **Rate Limiting**: API rate limiting and abuse throttling are not yet enabled at the Spring Boot layer.
+- **Rate Limiting & Production Readiness**: API rate limiting and abuse throttling are not yet enabled at the Spring Boot layer, and TLS termination is deferred to deployment infrastructure. As a result, this repository should be treated as a **verified prototype** rather than production-hardened without adding TLS, rate limiting, AES-GCM, and key recovery.
+- **Structured Error Handling**: `GlobalExceptionHandler` handles `ResponseStatusException` directly and `SecurityConfig` permits `DispatcherType.ERROR` / `/error` so `403 Forbidden` and `404 Not Found` ownership/lookup responses are never masked by `401 Unauthorized` on servlet error dispatches.
 
 ## Reporting a Vulnerability
 

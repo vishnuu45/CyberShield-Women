@@ -19,8 +19,8 @@ class _SafeRouteScreenState extends State<SafeRouteScreen> {
 
   LatLng? _currentLocation;
   LatLng? _destination;
-  Set<Polyline> _polylines = {};
-  Set<Marker> _markers = {};
+  final Set<Polyline> _polylines = {};
+  final Set<Marker> _markers = {};
   bool _isLoading = false;
 
   // Google Maps API Key — pass via --dart-define=GOOGLE_MAPS_API_KEY=...

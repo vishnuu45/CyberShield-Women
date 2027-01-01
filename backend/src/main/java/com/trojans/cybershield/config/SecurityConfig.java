@@ -2,6 +2,7 @@ package com.trojans.cybershield.config;
 
 import com.trojans.cybershield.security.FirebaseAuthenticationFilter;
 import com.trojans.cybershield.security.TokenVerifier;
+import jakarta.servlet.DispatcherType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
@@ -49,7 +50,8 @@ public class SecurityConfig {
                 })
             )
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/health").permitAll()
+                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                .requestMatchers("/api/health", "/error").permitAll()
                 .anyRequest().authenticated()
             )
             .addFilterBefore(firebaseFilter, UsernamePasswordAuthenticationFilter.class);

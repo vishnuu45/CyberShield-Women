@@ -134,7 +134,7 @@ class _MyIncidentsScreenState extends State<MyIncidentsScreen> {
                         width: 46,
                         height: 46,
                         decoration: BoxDecoration(
-                          color: color.withOpacity(0.12),
+                          color: color.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Icon(_iconFor(category), color: color),
@@ -164,7 +164,7 @@ class _MyIncidentsScreenState extends State<MyIncidentsScreen> {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.green.withOpacity(0.12),
+                          color: Colors.green.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(

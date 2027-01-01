@@ -228,7 +228,7 @@ class _SmartAnalyzerScreenState extends State<SmartAnalyzerScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.indigo.withOpacity(0.08),
+                color: Colors.indigo.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: const Column(
@@ -302,7 +302,7 @@ class _SmartAnalyzerScreenState extends State<SmartAnalyzerScreen> {
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: Colors.red.withOpacity(0.1),
+                  color: Colors.red.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
@@ -330,10 +330,10 @@ class _SmartAnalyzerScreenState extends State<SmartAnalyzerScreen> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: _scamScoreColor(_scamScore).withOpacity(0.08),
+                  color: _scamScoreColor(_scamScore).withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: _scamScoreColor(_scamScore).withOpacity(0.3),
+                    color: _scamScoreColor(_scamScore).withValues(alpha: 0.3),
                   ),
                 ),
                 child: Column(
@@ -385,10 +385,10 @@ class _SmartAnalyzerScreenState extends State<SmartAnalyzerScreen> {
                     .toList();
                 return Card(
                   margin: const EdgeInsets.only(bottom: 10),
-                  color: color.withOpacity(0.06),
+                  color: color.withValues(alpha: 0.06),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
-                    side: BorderSide(color: color.withOpacity(0.3)),
+                    side: BorderSide(color: color.withValues(alpha: 0.3)),
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(14),

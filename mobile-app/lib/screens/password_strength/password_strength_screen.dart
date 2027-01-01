@@ -58,22 +58,26 @@ class _PasswordStrengthScreenState extends State<PasswordStrengthScreen> {
       RegExp(r'[!@#\$%^&*(),.?":{}|<>_\-\[\]/\\]'),
     );
 
-    if (hasLower)
+    if (hasLower) {
       score += 10;
-    else
+    } else {
       tips.add('Add lowercase letters');
-    if (hasUpper)
+    }
+    if (hasUpper) {
       score += 15;
-    else
+    } else {
       tips.add('Add uppercase letters');
-    if (hasDigit)
+    }
+    if (hasDigit) {
       score += 15;
-    else
+    } else {
       tips.add('Add numbers');
-    if (hasSpecial)
+    }
+    if (hasSpecial) {
       score += 20;
-    else
+    } else {
       tips.add('Add special characters (!@#\$ etc.)');
+    }
 
     // Penalize common weak passwords
     final lower = pw.toLowerCase();
